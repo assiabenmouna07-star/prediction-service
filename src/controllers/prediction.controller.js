@@ -23,7 +23,33 @@ error: error.status === 400
 });
 }
 }
+
+const MODEL_VERSION = "v1.0";
+
+function health(req, res) {
+    res.status(200).json({
+        status: "ok",
+        service: "prediction-service"
+    });
+}
+
+function ready(req, res) {
+    if (predictionService.isReady()) {
+        return res.status(200).json({
+            ready: true,
+            modelVersion: MODEL_VERSION
+        });
+    }
+
+    res.status(503).json({
+        ready: false,
+        modelVersion: MODEL_VERSION,
+        message: "Model is not ready"
+    });
+}
 module.exports = {
 getFeatures,
-predict
+predict,
+health,
+ready
 };

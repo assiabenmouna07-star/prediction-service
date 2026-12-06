@@ -55,8 +55,13 @@ const resultado = await session.run({
 // Devolver el consumo predicho
 return resultado[session.outputNames[0]].data[0];
 }
+function isReady() {
+    return session !== undefined;
+}
+
 module.exports = {
 initModel,
 getFeatures,
-predict
+predict,
+isReady
 };
