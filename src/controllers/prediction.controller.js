@@ -5,23 +5,25 @@ res.json({
 features: predictionService.getFeatures()
 });
 }
-// Procesar petición de predicción
 async function predict(req, res) {
-try {
-const { features } = req.body || {};
-const prediccion =
-await predictionService.predict(features);
-res.json({
-prediction: prediccion
-});
-} catch (error) {
-console.error(error);
-res.status(error.status || 500).json({
-error: error.status === 400
-? error.message
-: "Error al ejecutar la predicción"
-});
-}
+    try {
+        const { features, meta } = req.body || {};
+
+        const result = await predictionService.createPrediction(features, meta);
+
+        res.status(201).json(result);
+
+    } catch (error) {
+        console.error(error);
+
+        const known = error.status === 400 || error.status === 503;
+
+        res.status(error.status || 500).json({
+            error: known
+                ? error.message
+                : "Error al ejecutar la predicción"
+        });
+    }
 }
 
 const MODEL_VERSION = "v1.0";
